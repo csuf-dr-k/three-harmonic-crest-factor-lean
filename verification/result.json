@@ -1,0 +1,17 @@
+{
+  "result": "proved",
+  "first_verified_at": "2026-12-19T20:56:36+00:00",
+  "source_sha256": "65846afd34383889e0391f1f147c7c64b9a7bf92f23ba21a08d7c804bfbf422a",
+  "declarations": [
+    {
+      "file": "Research/Claim/Main.lean",
+      "name": "CFM.Three.caseA",
+      "statement": "CFM.Three.caseA : ∃ q,\n  CFM.Three.Contact.InBox q ∧\n    CFM.Three.Contact.equations q = 0 ∧\n      (∀ (r : CFM.Three.Contact.Vec), CFM.Three.Contact.InBox r ∧ CFM.Three.Contact.equations r = 0 → r = q) ∧\n        CFM.Three.Feasible (q 0) (q 1) (q 2) (q 3) (q 7) ∧\n          (∃ a b c, CFM.Three.peak a b c = q 7 / √6) ∧\n            ∀ (a b c : ℝ),\n              (∃ t ∈ Set.Icc 0 1, |CFM.Three.unitWave a b c t| = CFM.Three.peak a b c) ∧\n                q 7 / √6 ≤ CFM.Three.peak a b c ∧\n                  (CFM.Three.peak a b c = q 7 / √6 ↔\n                      CFM.Three.PhaseOrbit q (Real.cos (b - 2 * a)) (Real.sin (b - 2 * a)) (Real.cos (c - 3 * a))\n                        (Real.sin (c - 3 * a))) ∧\n                    CFM.Three.rms a b c = 1 / 2 ∧ CFM.Three.crestFactor a b c = 2 * CFM.Three.peak a b c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

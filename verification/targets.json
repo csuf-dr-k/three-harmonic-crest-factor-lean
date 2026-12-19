@@ -1,0 +1,16 @@
+{
+  "schema": "research-private-archive/verify-targets-v1",
+  "lean_libs": [
+    "MathResearch"
+  ],
+  "targets": [
+    {
+      "file": "Research/Claim/Main.lean",
+      "declarations": [
+        {
+          "name": "CFM.Three.caseA"
+        }
+      ]
+    }
+  ]
+}
