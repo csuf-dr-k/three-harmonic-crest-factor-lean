@@ -1,6 +1,20 @@
 # Exact Crest-Factor Minimization for Three Equal-Amplitude Harmonics in Lean
 
-A Lean research project to determine the exact minimum crest factor and characterize the minimizing phases of a real signal formed from its first three equal-amplitude harmonics.
+| Quantity | Exact value | Decimal approximation |
+| --- | --- | ---: |
+| Minimum absolute peak (Case A) | $K_3 = m_\star/\sqrt{6}$ | 0.808252422661 |
+| Minimum crest factor (peak / RMS) | $2m_\star/\sqrt{6}$ | 1.616504845322 |
+
+The absolute peak is the maximum magnitude over one period. The minimum ranges over all phases of the first three sine harmonics, each with amplitude $1/\sqrt{6}$. Their sum has RMS $1/2$ for every phase triple.
+
+The algebraic number $m_\star$ is the last coordinate of the unique real tuple $(c_2,s_2,c_3,s_3,z_1,z_2,z_3,m)$ in the open box below satisfying the following contact equations. Put $w(z)=(1+iz)/(1-iz)$ and $G(z)=\operatorname{Im}(w+(c_2+i s_2)w^2+(c_3+i s_3)w^3)$, where $w=w(z)$. Both phase pairs satisfy $c_j^2+s_j^2=1$. At the three points, $G'(z_1)=G'(z_2)=G'(z_3)=0$ and $(G(z_1),G(z_2),G(z_3))=(m,-m,-m)$.
+
+| Open box | $c_2$ | $s_2$ | $c_3$ | $s_3$ | $z_1$ | $z_2$ | $z_3$ | $m$ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lower | 0.2781 | −0.9607 | 0.5445 | 0.8385 | 1.565 | −11.64 | −0.383 | 1.9797 |
+| Upper | 0.2783 | −0.9604 | 0.5448 | 0.8389 | 1.566 | −11.63 | −0.381 | 1.9800 |
+
+All endpoints are exact rationals. [Defining polynomials and isolating box in Lean](Research/Claim/Main.lean#L193-L216).
 
 **Result:** proved. First final verification (UTC) `2026-12-19T20:56:36+00:00`.
 
