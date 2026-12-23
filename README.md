@@ -2,7 +2,7 @@
 
 | Quantity | Exact value | Decimal approximation |
 | --- | --- | ---: |
-| Minimum absolute peak (Case A) | $K_3 = m_\star/\sqrt{6}$ | 0.808252422661 |
+| Minimum absolute peak | $K_3 = m_\star/\sqrt{6}$ | 0.808252422661 |
 | Minimum crest factor (peak / RMS) | $2m_\star/\sqrt{6}$ | 1.616504845322 |
 
 The absolute peak is the maximum magnitude over one period. The minimum ranges over all phases of the first three sine harmonics, each with amplitude $1/\sqrt{6}$. Their sum has RMS $1/2$ for every phase triple.
@@ -16,7 +16,7 @@ The algebraic number $m_\star$ is the last coordinate of the unique real tuple $
 
 All endpoints are exact rationals. [Defining polynomials and isolating box in Lean](Research/Claim/Main.lean#L193-L216).
 
-**Result:** proved. First final verification (UTC) `2026-12-19T20:56:36+00:00`.
+Proof first verified in Lean at `2026-12-19T20:56:36+00:00` (UTC). The original proof snapshot is tagged `proof-v1` at commit `309a6c3f4e8d249c67a33b6ff02220ab4966abb9`.
 
 ## Lean result
 
@@ -43,20 +43,31 @@ The exact source and dependency pins are listed in `SHA256SUMS` and `lake-manife
 ## Reproduce
 
 On Linux, install Git, Bash, Python 3 and [Elan](https://lean-lang.org/install/manual/).
-Use a fresh clone of this repository at the publication commit. Run `bash verify.sh`.
+Clone this repository, check out the commit you want to verify, and run `bash verify.sh` from the repository root.
 The verifier fetches the pinned dependencies and the official Mathlib cache,
 recreates any generated certificates, builds the required libraries, and compares
 the elaborated statements and transitive axioms with the recorded results.
-It writes the dependency, audit and clean-room reports under `verification-run/`.
+The dependency report, axiom audit, and `verification-receipt.json` are written under `verification-run/`.
 
 Allow at least 15 GiB for Lean, Mathlib and a fresh package checkout. The first run
 requires an internet connection for the pinned downloads.
 
-Build the MathResearch library and check CFM.Three.caseA in Research/Claim/Main.lean using the pinned Lean and Mathlib. The checked source embeds both rational certificates. Regeneration is optional and uses only constants in the accompanying scripts. Run isolation_pilot.py --emit with Python 3 and SymPy 1.13.3 and phase_cover_pilot.py --emit with Python 3. Lean checks all algebraic identities, bounds and phase-cover witnesses.
+The checked Lean source contains the two rational certificates. Optional regeneration
+uses Python 3 and SymPy 1.13.3. From the repository root, the following commands
+emit the certificate code for comparison with the blocks in the checked source.
+
+```bash
+python3 Research/Claim/generators/contraction_certificate.py --emit
+python3 Research/Claim/generators/phase_cover_certificate.py --emit
+```
 
 ## Citation and license
 
 Use `CITATION.cff` for attribution. See `LICENSE` for reuse terms.
+
+## Prior numerical results
+
+Ojarand, Min, and Annus reported a numerical crest-factor estimate for three equal-amplitude consecutive harmonics in Table 2. This repository gives the exact global minimum and a Lean-verified description of every minimizing phase vector. [Ojarand, Min, and Annus (2014), Table 2](https://doi.org/10.1088/0967-3334/35/6/1019).
 
 ## References
 

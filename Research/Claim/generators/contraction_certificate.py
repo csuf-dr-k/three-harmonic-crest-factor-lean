@@ -1,4 +1,4 @@
-"""Exact rational pilot for a centered polynomial contraction certificate."""
+"""Generate an exact rational contraction certificate."""
 
 import argparse
 
@@ -47,7 +47,7 @@ def matrix(mat):
 
 
 def emit(linear, inverse, remainder, only_first=False):
-    """Print Lean data and exact identities, optionally for one elaboration pilot."""
+    """Print Lean data and exact identities, optionally for a single row."""
     print("private def center : Vec :=")
     print("  " + vector(CENTER))
     print("private def scale : Vec :=")
@@ -89,7 +89,7 @@ private theorem expansion (x : Vec) :
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--emit", action="store_true")
-    parser.add_argument("--pilot-row", action="store_true")
+    parser.add_argument("--sample-row", action="store_true")
     args = parser.parse_args()
     polys = polynomials()
     linear = sp.Matrix([[poly.coeff_monomial(y) for y in Y] for poly in polys])
@@ -101,8 +101,8 @@ def main():
     rows = [sum(abs(coef) * sum(monomial) for monomial, coef in p.terms())
             for p in update]
     residual = max(abs(p.coeff_monomial(1)) for p in update)
-    if args.emit or args.pilot_row:
-        emit(linear, inverse, remainder, only_first=args.pilot_row)
+    if args.emit or args.sample_row:
+        emit(linear, inverse, remainder, only_first=args.sample_row)
         return
     print("preconditioned monomials per row:", [len(p.terms()) for p in update])
     print("contraction bounds (decimal display):", [float(v) for v in rows])

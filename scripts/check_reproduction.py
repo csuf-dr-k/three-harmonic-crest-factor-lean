@@ -21,6 +21,8 @@ commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=
 with Path("SHA256SUMS").open("rb") as source:
     manifest = hashlib.file_digest(source, "sha256").hexdigest()
 receipt = {"commit": commit.stdout.strip() if commit.returncode == 0 else None,
-           "sha256sums": manifest, "machine": socket.gethostname(), "offline": bool(mode),
+           "sha256sums": manifest, "offline": bool(mode),
            "verified_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "pass": True}
-(out / "clean-room.json").write_text(json.dumps(receipt, indent=2) + "\n")
+if sys.argv[3:] == ["--record-verifier-host"]:
+    receipt["machine"] = socket.gethostname()
+(out / "verification-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
