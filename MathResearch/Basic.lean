@@ -34,7 +34,7 @@ def HasPeakAtMost (a b c s : ℝ) : Prop :=
 noncomputable def envelope (a b x : ℝ) : ℝ :=
   |Real.sin x + Real.sin (3 * x + b)| + |Real.sin (2 * x + a)|
 
--- This proof is adapted from the Apache-2.0 CFM.Two.paired_abs proof
+-- This proof is adapted from the Apache-2.0 CFM.Two.paired_abs [https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean] proof
 -- of Keaton Coletti and Pawel Kalczynski.
 private theorem paired_abs (u v : ℝ) : max |u + v| |-u + v| = |u| + |v| := by
   apply le_antisymm

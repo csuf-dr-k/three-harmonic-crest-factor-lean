@@ -130,7 +130,7 @@ private theorem unitWave_gauge (a b c t : ℝ) :
   rw [show 2 * (2 * Real.pi * t + a) + (b - 2 * a) = 4 * Real.pi * t + b by ring,
     show 3 * (2 * Real.pi * t + a) + (c - 3 * a) = 6 * Real.pi * t + c by ring]
 
--- The integer period and floor representative arguments adapt CFM.Two (Apache-2.0),
+-- The integer period and floor representative arguments adapt CFM.Two [https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean] (Apache-2.0),
 -- by Keaton Coletti and Pawel Kalczynski.
 private theorem unitWave_add_int (a b c t : ℝ) (n : ℤ) :
     unitWave a b c (t + (n : ℝ)) = unitWave a b c t := by
@@ -2501,7 +2501,7 @@ noncomputable def crestFactor (a b c : ℝ) : ℝ := peak a b c / rms a b c
 private noncomputable def cosMode (n : ℤ) (c t : ℝ) : ℝ :=
   Real.cos ((n : ℝ) * (2 * Real.pi) * t + c)
 
--- The affine integral argument adapts CFM.Two (Apache-2.0).
+-- The affine integral argument adapts CFM.Two [https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean] (Apache-2.0).
 private theorem integral_cos_mode (n : ℤ) (hn : n ≠ 0) (c : ℝ) :
     (∫ t in (0 : ℝ)..1, cosMode n c t) = 0 := by
   unfold cosMode

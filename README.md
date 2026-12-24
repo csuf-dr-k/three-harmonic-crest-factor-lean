@@ -5,6 +5,9 @@
 | Minimum absolute peak | $K_3 = m_\star/\sqrt{6}$ | 0.808252422661 |
 | Minimum crest factor (peak / RMS) | $2m_\star/\sqrt{6}$ | 1.616504845322 |
 
+Case A uses the first three consecutive sine harmonics starting at the fundamental,
+with equal amplitudes and no DC term.
+
 The absolute peak is the maximum magnitude over one period. The minimum ranges over all phases of the first three sine harmonics, each with amplitude $1/\sqrt{6}$. Their sum has RMS $1/2$ for every phase triple.
 
 The algebraic number $m_\star$ is the last coordinate of the unique real tuple $(c_2,s_2,c_3,s_3,z_1,z_2,z_3,m)$ in the open box below satisfying the following contact equations. Put $w(z)=(1+iz)/(1-iz)$ and $G(z)=\operatorname{Im}(w+(c_2+i s_2)w^2+(c_3+i s_3)w^3)$, where $w=w(z)$. Both phase pairs satisfy $c_j^2+s_j^2=1$. At the three points, $G'(z_1)=G'(z_2)=G'(z_3)=0$ and $(G(z_1),G(z_2),G(z_3))=(m,-m,-m)$.
@@ -47,6 +50,8 @@ Clone this repository, check out the commit you want to verify, and run `bash ve
 The verifier fetches the pinned dependencies and the official Mathlib cache,
 recreates any generated certificates, builds the required libraries, and compares
 the elaborated statements and transitive axioms with the recorded results.
+Lake builds the `MathResearch` library as part of verification.
+The main declaration is in `Research/Claim/Main.lean`.
 The dependency report, axiom audit, and `verification-receipt.json` are written under `verification-run/`.
 
 Allow at least 15 GiB for Lean, Mathlib and a fresh package checkout. The first run
@@ -64,6 +69,8 @@ python3 Research/Claim/generators/phase_cover_certificate.py --emit
 ## Citation and license
 
 Use `CITATION.cff` for attribution. See `LICENSE` for reuse terms.
+
+The source credits lemmas adapted from the [two-harmonic Lean proof](https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean) by Keaton Coletti and Pawel Kalczynski (Apache-2.0).
 
 ## Prior numerical results
 

@@ -74,7 +74,7 @@ def inside_root(rel: str) -> Path:
 
 def load_targets(path: str) -> dict:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    if data.get("schema") != "research-private-archive/verify-targets-v1":
+    if data.get("schema") != "lean-replication/verify-targets-v1":
         fail("unexpected verify-targets schema", 2)
     for lib in data.get("lean_libs", []):
         if not LIB_RE.fullmatch(lib):
@@ -202,7 +202,7 @@ def cmd_audit(a) -> int:
     tmp = out / "tmp"
     tmp.mkdir(exist_ok=True)
     forbidden = set(data.get("forbidden_axioms", DEFAULT_FORBIDDEN)) | set(DEFAULT_FORBIDDEN)
-    report = {"schema": "research-private-archive/audit-report-v1", "started_utc": utcnow(),
+    report = {"schema": "lean-replication/audit-report-v1", "started_utc": utcnow(),
               "cwd_note": "commands run from the Lean project root", "targets": [], "pass": False}
     statements, axioms_log, all_ok = [], [], True
     for idx, target in enumerate(data["targets"], 1):
@@ -211,7 +211,7 @@ def cmd_audit(a) -> int:
             fail(f"target is not a Lean file: {target['file']}", 2)
         before = sha256_file(src)
         copy = tmp / f"target-{idx:03d}.lean"
-        mark = "@@RPA-" + secrets.token_hex(12)
+        mark = "@@LEAN-AUDIT-" + secrets.token_hex(12)
         appended = ["", "", "-- Verification commands appended to a temporary source copy.",
                     "set_option pp.deepTerms true", "set_option pp.proofs false"]
         for d in target["declarations"]:
