@@ -45,7 +45,7 @@ The exact source and dependency pins are listed in `SHA256SUMS` and `lake-manife
 
 ## Reproduce
 
-On Linux, install Git, Bash, Python 3 and [Elan](https://lean-lang.org/install/manual/).
+On Linux, install Git, Bash, Python 3.11 or later, and [Elan](https://lean-lang.org/install/manual/).
 Clone this repository, check out the commit you want to verify, and run `bash verify.sh` from the repository root.
 The verifier fetches the pinned dependencies and the official Mathlib cache,
 recreates any generated certificates, builds the required libraries, and compares
